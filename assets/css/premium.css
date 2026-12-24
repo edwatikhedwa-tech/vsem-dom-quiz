@@ -1,0 +1,670 @@
+/* ==========================================================================
+   ВСЕМ ДОМ — Premium Editorial Kitchen Quiz Theme
+   Branch: premium-redesign
+   Palette: Warm Alabaster / Espresso Ink / Deep Forest Olive / Brushed Brass
+   Type: Cormorant Garamond (display serif) + Manrope (UI sans)
+   ========================================================================== */
+
+:root {
+    --vd-bg: #F6F2EB;
+    --vd-surface: #FFFFFF;
+    --vd-surface-soft: #FAF8F4;
+    --vd-ink: #1E1C19;
+    --vd-muted: #5C574E;
+    --vd-olive: #2D4336;
+    --vd-olive-hover: #213228;
+    --vd-olive-soft: #EDF2EE;
+    --vd-brass: #B09266;
+    --vd-border: #E5DED2;
+    --vd-border-strong: #D4CBB9;
+    --vd-shadow-sm: 0 4px 16px rgba(30, 28, 25, 0.05);
+    --vd-shadow-lg: 0 24px 64px rgba(30, 28, 25, 0.08), 0 2px 8px rgba(30, 28, 25, 0.04);
+    --vd-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --vd-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --vd-radius: 16px;
+}
+
+html, body {
+    background: var(--vd-bg) !important;
+    color: var(--vd-ink) !important;
+    font-family: var(--vd-sans) !important;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* ---------- Header (minimal architectural wordmark) ---------- */
+.header.md-bg-transparent {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    background: transparent !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    z-index: 30 !important;
+}
+
+.vsem-dom-header-top {
+    padding: 28px 24px 20px !important;
+    background: transparent !important;
+    border-bottom: none !important;
+}
+
+.vsem-dom-header-wrap {
+    max-width: 1120px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative;
+}
+
+.vsem-dom-header-wrap::after {
+    content: "";
+    display: block !important;
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: -18px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+}
+
+.vsem-dom-logo {
+    font-family: var(--vd-serif) !important;
+    font-size: clamp(26px, 2.6vw, 36px) !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.22em !important;
+    text-transform: uppercase !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    padding: 4px 0 !important;
+    background: transparent !important;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.28);
+    transition: opacity 0.25s ease !important;
+}
+
+.vsem-dom-logo:hover {
+    opacity: 0.85 !important;
+}
+
+/* ---------- Hero Section ---------- */
+.first.md-first-style-2.md-dark-bg {
+    position: relative !important;
+    min-height: 86vh !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 165px 24px 110px !important;
+    overflow: hidden !important;
+    background: #1C1A17 !important;
+}
+
+.first__bg {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 0 !important;
+    overflow: hidden !important;
+}
+
+.first__bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(20, 18, 15, 0.34) 0%, rgba(20, 18, 15, 0.72) 100%),
+        linear-gradient(180deg, rgba(20, 18, 15, 0.55) 0%, rgba(20, 18, 15, 0.25) 55%, rgba(20, 18, 15, 0.65) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.first__bg img.main-bg {
+    object-fit: cover !important;
+    width: 100% !important;
+    height: 100% !important;
+    filter: saturate(0.88) contrast(1.04);
+}
+
+.first .wrapper {
+    position: relative !important;
+    z-index: 2 !important;
+    max-width: 920px !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+}
+
+.first__content {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 34px !important;
+    padding: 0 !important;
+}
+
+.first__title {
+    font-family: var(--vd-serif) !important;
+    font-size: clamp(38px, 5.2vw, 68px) !important;
+    font-weight: 500 !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.01em !important;
+    color: #FFFFFF !important;
+    text-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    margin: 0 !important;
+}
+
+.first__title b {
+    font-weight: 500 !important;
+}
+
+/* Remove loud WordPress diagonal-stripe CTA button and replace with refined pill */
+.first__btn,
+.first__content .btn,
+.first__content a.md-main-color-btn,
+.first__content .md-main-color-btn {
+    background: var(--vd-olive) !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
+    font-family: var(--vd-sans) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    padding: 20px 46px !important;
+    height: auto !important;
+    width: auto !important;
+    min-width: 250px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32) !important;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.28s ease !important;
+    overflow: hidden !important;
+}
+
+.first__btn::before,
+.first__btn::after,
+.md-main-color-btn::before,
+.md-main-color-btn::after {
+    display: none !important;
+    content: none !important;
+}
+
+.first__btn:hover,
+.first__content .md-main-color-btn:hover {
+    background: var(--vd-olive-hover) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.38) !important;
+}
+
+.first__btn span,
+.first__content .md-main-color-btn span {
+    color: #FFFFFF !important;
+    font-family: var(--vd-sans) !important;
+    font-weight: 600 !important;
+}
+
+/* ---------- Quiz Section Backdrop & Titles ---------- */
+.calc-price {
+    background: var(--vd-bg) !important;
+    padding: 84px 20px 104px !important;
+}
+
+.calc-price > .wrapper {
+    max-width: 1080px !important;
+    margin: 0 auto !important;
+}
+
+.calc-price__title.md-main-title {
+    font-family: var(--vd-serif) !important;
+    font-size: clamp(32px, 3.8vw, 48px) !important;
+    font-weight: 500 !important;
+    line-height: 1.12 !important;
+    color: var(--vd-ink) !important;
+    letter-spacing: -0.01em !important;
+    margin-bottom: 12px !important;
+    text-align: center !important;
+}
+
+.calc-price__text {
+    font-family: var(--vd-sans) !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    color: var(--vd-muted) !important;
+    margin-bottom: 44px !important;
+    text-align: center !important;
+}
+
+/* ---------- Elevated Quiz Stage Card ---------- */
+.calc-price__container {
+    background: transparent !important;
+    box-shadow: none !important;
+    display: flex !important;
+    justify-content: center !important;
+    padding: 0 !important;
+}
+
+.calc-price__quiz,
+.calc-price__quiz.full {
+    background: var(--vd-surface) !important;
+    border: 1px solid var(--vd-border) !important;
+    border-radius: 24px !important;
+    padding: 40px 44px 44px !important;
+    max-width: 1000px !important;
+    width: 100% !important;
+    box-shadow: var(--vd-shadow-lg) !important;
+    margin: 0 auto !important;
+}
+
+/* ---------- Sleek Minimal Progress Bar ---------- */
+.quiz-progress {
+    background: #EFEBE2 !important;
+    border-radius: 999px !important;
+    height: 6px !important;
+    margin-bottom: 40px !important;
+    position: relative !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+}
+
+.quiz-progress .progress-bar {
+    background: linear-gradient(90deg, var(--vd-olive) 0%, #3E5A49 100%) !important;
+    background-image: linear-gradient(90deg, var(--vd-olive) 0%, #3E5A49 100%) !important;
+    border-radius: 999px !important;
+    height: 6px !important;
+    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.quiz-progress .progress-text {
+    position: absolute !important;
+    right: 0 !important;
+    top: -26px !important;
+    left: auto !important;
+    transform: none !important;
+    font-family: var(--vd-sans) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em !important;
+    color: var(--vd-muted) !important;
+    text-transform: uppercase !important;
+    background: transparent !important;
+    text-shadow: none !important;
+}
+
+/* ---------- Question Title & Step Badge ---------- */
+.question-title {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 10px !important;
+    margin-bottom: 34px !important;
+}
+
+.question-title span {
+    background: var(--vd-olive-soft) !important;
+    color: var(--vd-olive) !important;
+    border: 1px solid #CFDCD1 !important;
+    font-family: var(--vd-sans) !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    padding: 6px 14px !important;
+    border-radius: 999px !important;
+    margin: 0 !important;
+    width: auto !important;
+    height: auto !important;
+}
+
+.question-title p {
+    font-family: var(--vd-serif) !important;
+    font-size: clamp(26px, 2.8vw, 36px) !important;
+    font-weight: 600 !important;
+    line-height: 1.18 !important;
+    color: var(--vd-ink) !important;
+    margin: 0 !important;
+    max-width: 720px !important;
+}
+
+/* ---------- Quiz Answer Cards (Q1–Q7) ---------- */
+.calc-price__quiz .answers-container .container-flex {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 24px 20px !important;
+    width: 100% !important;
+    align-items: stretch !important;
+}
+
+/* Symmetric 2x2 grid for 4-card questions (Q2, Q4, Q5, Q6) & 2-card Q7 */
+.quiz-question[data-question-id="2"] .answers-container .container-flex,
+.quiz-question[data-question-id="4"] .answers-container .container-flex,
+.quiz-question[data-question-id="5"] .answers-container .container-flex,
+.quiz-question[data-question-id="6"] .answers-container .container-flex,
+.quiz-question[data-question-id="7"] .answers-container .container-flex {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    max-width: 680px !important;
+    margin: 0 auto !important;
+}
+
+.calc-price__quiz .answers-wrap {
+    width: auto !important;
+    max-width: none !important;
+    flex: none !important;
+    margin: 0 !important;
+    display: flex !important;
+    height: 100% !important;
+}
+
+.calc-price__quiz .answers-item {
+    background: var(--vd-surface-soft) !important;
+    border: 1.5px solid var(--vd-border) !important;
+    border-radius: var(--vd-radius) !important;
+    padding: 0 0 16px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: 100% !important;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.25s ease, background-color 0.22s ease !important;
+    box-shadow: var(--vd-shadow-sm) !important;
+}
+
+.calc-price__quiz .answers-item:hover {
+    transform: translateY(-3px) !important;
+    border-color: var(--vd-brass) !important;
+    box-shadow: 0 12px 28px rgba(30, 28, 25, 0.08) !important;
+    background: #FFFFFF !important;
+}
+
+.calc-price__quiz .answers-item.checked,
+.calc-price__quiz .answers-item.active {
+    border-color: var(--vd-olive) !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 12px 28px rgba(45, 67, 54, 0.14) !important;
+}
+
+.calc-price__quiz .answers-item__img {
+    border-radius: 14px 14px 0 0 !important;
+    overflow: hidden !important;
+    aspect-ratio: 3 / 2 !important;
+    height: auto !important;
+    border: none !important;
+    background: #EFECE6 !important;
+}
+
+.calc-price__quiz .answers-item__img img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.calc-price__quiz .answers-item:hover .answers-item__img img {
+    transform: scale(1.04) !important;
+}
+
+.calc-price__quiz .answers-item__icon {
+    width: 28px !important;
+    height: 28px !important;
+    background: #FFFFFF !important;
+    border: 1.5px solid var(--vd-border-strong) !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08) !important;
+    margin: -14px auto 0 !important;
+    position: relative !important;
+    z-index: 3 !important;
+    flex-shrink: 0 !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease !important;
+}
+
+.calc-price__quiz .answers-item.checked .answers-item__icon {
+    background: var(--vd-olive) !important;
+    border-color: var(--vd-olive) !important;
+}
+
+.calc-price__quiz .answers-item__text {
+    font-family: var(--vd-sans) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: var(--vd-ink) !important;
+    padding: 12px 14px 0 !important;
+    line-height: 1.35 !important;
+    text-align: center !important;
+    margin-top: auto !important;
+    margin-bottom: auto !important;
+}
+
+.calc-price__quiz .answers-item.checked .answers-item__text {
+    font-weight: 700 !important;
+    color: var(--vd-olive) !important;
+}
+
+.vsem-dom-sub {
+    color: var(--vd-muted) !important;
+    font-size: 12px !important;
+}
+
+.vsem-dom-rec {
+    color: var(--vd-olive) !important;
+    font-weight: 700 !important;
+}
+
+/* ---------- Q8 Inline Chip Cards (Variant 1) ---------- */
+.vd-card {
+    background: var(--vd-surface-soft) !important;
+    border: 1.5px solid var(--vd-border) !important;
+    border-radius: var(--vd-radius) !important;
+    box-shadow: var(--vd-shadow-sm) !important;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.25s ease !important;
+}
+
+.vd-card:hover {
+    border-color: var(--vd-brass) !important;
+    transform: translateY(-2px) !important;
+    background: #FFFFFF !important;
+}
+
+.vd-card.selected {
+    border-color: var(--vd-olive) !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 12px 28px rgba(45, 67, 54, 0.14) !important;
+}
+
+.vd-card__check {
+    border-color: var(--vd-border-strong) !important;
+    color: #A09A8E !important;
+}
+
+.vd-card.selected .vd-card__check {
+    background: var(--vd-olive) !important;
+    border-color: var(--vd-olive) !important;
+    color: #FFFFFF !important;
+}
+
+.vd-card__label {
+    font-family: var(--vd-sans) !important;
+    color: var(--vd-ink) !important;
+    font-weight: 500 !important;
+}
+
+.vd-card.selected .vd-card__label {
+    color: var(--vd-olive) !important;
+    font-weight: 700 !important;
+}
+
+.vd-card__hint {
+    color: var(--vd-brass) !important;
+    font-weight: 600 !important;
+}
+
+.vd-card__options {
+    background: var(--vd-olive-soft) !important;
+    border-top: 1px solid #D4DFD6 !important;
+}
+
+.vd-opt-label {
+    color: var(--vd-olive) !important;
+    letter-spacing: 0.08em !important;
+}
+
+.vd-chip {
+    border: 1px solid #C6D5C9 !important;
+    color: var(--vd-ink) !important;
+    background: #FFFFFF !important;
+    font-family: var(--vd-sans) !important;
+    padding: 6px 11px !important;
+}
+
+.vd-chip:hover {
+    border-color: var(--vd-olive) !important;
+}
+
+.vd-chip.active {
+    background: var(--vd-olive) !important;
+    border-color: var(--vd-olive) !important;
+    color: #FFFFFF !important;
+}
+
+/* ---------- Quiz Controls (Back / Next) ---------- */
+.calc-price__quiz .question-control {
+    margin-top: 38px !important;
+    padding-top: 24px !important;
+    border-top: 1px solid var(--vd-border) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+.question-control__btn.prev-btn {
+    background: transparent !important;
+    border: 1.5px solid var(--vd-border-strong) !important;
+    color: var(--vd-ink) !important;
+    border-radius: 999px !important;
+    padding: 13px 28px !important;
+    font-family: var(--vd-sans) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    white-space: nowrap !important;
+    transition: all 0.2s ease !important;
+}
+
+.question-control__btn.prev-btn:hover {
+    border-color: var(--vd-ink) !important;
+    background: var(--vd-surface-soft) !important;
+}
+
+.question-control__btn.next-btn {
+    background: var(--vd-olive) !important;
+    background-image: none !important;
+    border: 1px solid var(--vd-olive) !important;
+    color: #FFFFFF !important;
+    border-radius: 999px !important;
+    padding: 14px 34px !important;
+    font-family: var(--vd-sans) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    white-space: nowrap !important;
+    width: auto !important;
+    min-width: 150px !important;
+    box-shadow: 0 10px 24px rgba(45, 67, 54, 0.22) !important;
+    transition: all 0.22s ease !important;
+}
+
+.question-control__btn.next-btn:hover:not(.disabled) {
+    background: var(--vd-olive-hover) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 14px 30px rgba(45, 67, 54, 0.28) !important;
+}
+
+.question-control__btn.next-btn.disabled {
+    opacity: 0.42 !important;
+    box-shadow: none !important;
+}
+
+.question-control__btn.next-btn span {
+    color: #FFFFFF !important;
+}
+
+.btn-wrap__hint {
+    font-family: var(--vd-sans) !important;
+    font-size: 12px !important;
+    color: var(--vd-muted) !important;
+    background: var(--vd-surface-soft) !important;
+    border: 1px solid var(--vd-border) !important;
+    border-radius: 10px !important;
+}
+
+/* ---------- Final Thank-You Screen ---------- */
+.vsem-dom-thanks {
+    padding: 20px 8px 16px !important;
+    gap: 30px !important;
+}
+
+.vsem-dom-thanks__img-wrap {
+    max-width: 720px !important;
+    border-radius: 18px !important;
+    border: 1px solid var(--vd-border) !important;
+    box-shadow: 0 22px 54px rgba(30, 28, 25, 0.14) !important;
+}
+
+.vsem-dom-thanks__title {
+    font-family: var(--vd-serif) !important;
+    font-size: clamp(28px, 3vw, 40px) !important;
+    font-weight: 500 !important;
+    line-height: 1.2 !important;
+    color: var(--vd-ink) !important;
+    max-width: 640px !important;
+}
+
+/* ---------- Subtle Scroll-to-Top Button ---------- */
+.to-top {
+    background: var(--vd-olive) !important;
+    box-shadow: 0 8px 20px rgba(30, 28, 25, 0.18) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+/* ---------- Responsive Polish ---------- */
+@media only screen and (max-width: 768px) {
+    .first.md-first-style-2.md-dark-bg {
+        min-height: 76vh !important;
+        padding: 110px 18px 80px !important;
+    }
+    .calc-price {
+        padding: 52px 12px 72px !important;
+    }
+    .calc-price__quiz,
+    .calc-price__quiz.full {
+        padding: 26px 18px 28px !important;
+        border-radius: 18px !important;
+    }
+    .calc-price__quiz .answers-container .container-flex {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 14px 12px !important;
+    }
+    .quiz-progress {
+        margin-bottom: 30px !important;
+    }
+    .calc-price__quiz .question-control {
+        margin-top: 26px !important;
+        padding-top: 18px !important;
+    }
+    .question-control__btn.prev-btn,
+    .question-control__btn.next-btn {
+        padding: 12px 20px !important;
+        font-size: 12px !important;
+    }
+}
