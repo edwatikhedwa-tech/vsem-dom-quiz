@@ -1064,13 +1064,33 @@ footer {
     max-height: none !important;
     overflow: visible !important;
 }
+.calc-price__quiz .answers-container .container-flex {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 24px 20px !important;
+    width: 100% !important;
+    justify-content: stretch !important;
+}
 .calc-price__quiz .answers-wrap {
-    margin-bottom: 22px;
+    width: auto !important;
+    max-width: none !important;
+    flex: none !important;
+    margin: 0 !important;
 }
 .calc-price__quiz .answers-item {
+    width: 100% !important;
     height: auto !important;
     min-height: 0 !important;
     padding-bottom: 8px;
+}
+.calc-price__quiz .answers-item__img {
+    width: 100% !important;
+}
+@media only screen and (max-width: 640px) {
+    .calc-price__quiz .answers-container .container-flex {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 16px 12px !important;
+    }
 }
 .calc-price__quiz .answers-item__text {
     line-height: 1.3 !important;
