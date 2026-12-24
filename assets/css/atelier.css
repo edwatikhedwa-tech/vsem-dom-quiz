@@ -1,0 +1,739 @@
+/* ==========================================================================
+   ВСЕМ ДОМ — Architectural Atelier Edition (bulthaup / Boffi / Poliform ethos)
+   Branch: atelier-ultra
+   Sharp geometry, open gallery canvas, brushed brass hairlines, zero SaaS fluff
+   ========================================================================== */
+
+:root {
+    --at-obsidian: #161513;
+    --at-canvas: #F3EFE7;
+    --at-canvas-alt: #EBE5DA;
+    --at-surface: #FAF8F4;
+    --at-ink: #191815;
+    --at-muted: #5B554B;
+    --at-brass: #9C7A49;
+    --at-brass-light: #B89868;
+    --at-hairline: #D8CFC0;
+    --at-hairline-dark: rgba(255, 255, 255, 0.18);
+    --at-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --at-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --at-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html, body {
+    background: var(--at-canvas) !important;
+    color: var(--at-ink) !important;
+    font-family: var(--at-sans) !important;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+}
+
+/* ---------- Minimal Architectural Header ---------- */
+.header.md-bg-transparent {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    background: transparent !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    z-index: 30 !important;
+}
+
+.vsem-dom-header-top {
+    padding: 32px 32px 24px !important;
+    background: transparent !important;
+    border-bottom: none !important;
+}
+
+.vsem-dom-header-wrap {
+    max-width: 1240px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative;
+}
+
+.vsem-dom-header-wrap::after {
+    content: "";
+    display: block !important;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -22px;
+    height: 1px;
+    background: var(--at-hairline-dark);
+}
+
+.vsem-dom-logo {
+    font-family: var(--at-serif) !important;
+    font-size: clamp(24px, 2.3vw, 32px) !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.32em !important;
+    text-transform: uppercase !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+    text-shadow: none !important;
+    transition: opacity 0.4s var(--at-ease) !important;
+}
+
+.vsem-dom-logo:hover { opacity: 0.78 !important; }
+
+/* ---------- Full-Bleed Cinematic Hero ---------- */
+.first.md-first-style-2.md-dark-bg {
+    position: relative !important;
+    min-height: 94vh !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 230px 32px 130px !important;
+    overflow: hidden !important;
+    background: var(--at-obsidian) !important;
+}
+
+.first__bg {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 0 !important;
+}
+
+.first__bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, rgba(16, 15, 13, 0.72) 0%, rgba(16, 15, 13, 0.38) 45%, rgba(16, 15, 13, 0.78) 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.first__bg img.main-bg {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    filter: saturate(0.8) contrast(1.06);
+}
+
+.first .wrapper {
+    position: relative !important;
+    z-index: 2 !important;
+    max-width: 960px !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+}
+
+.first__content {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    margin-top: 24px !important;
+}
+
+.first__content::before {
+    content: "ИНДИВИДУАЛЬНОЕ ПРОЕКТИРОВАНИЕ";
+    font-family: var(--at-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    color: var(--at-brass-light);
+    margin-bottom: 24px;
+    display: block;
+}
+
+.first__title {
+    font-family: var(--at-serif) !important;
+    font-size: clamp(42px, 5.8vw, 76px) !important;
+    font-weight: 500 !important;
+    line-height: 1.04 !important;
+    letter-spacing: -0.015em !important;
+    color: #FFFFFF !important;
+    text-shadow: none !important;
+    margin: 0 0 46px !important;
+    max-width: 860px !important;
+}
+
+.first__title b { font-weight: 500 !important; }
+
+/* Architectural rectangular framed CTA */
+.first__btn,
+.first__content .btn,
+.first__content a.md-main-color-btn,
+.first__content .md-main-color-btn {
+    background: transparent !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
+    font-family: var(--at-sans) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.24em !important;
+    text-transform: uppercase !important;
+    padding: 20px 52px !important;
+    height: auto !important;
+    width: auto !important;
+    min-width: 260px !important;
+    border-radius: 0 !important;
+    border: 1px solid rgba(255, 255, 255, 0.72) !important;
+    box-shadow: none !important;
+    transition: background-color 0.4s var(--at-ease), color 0.4s var(--at-ease), border-color 0.4s var(--at-ease) !important;
+}
+
+.first__btn::before,
+.first__btn::after,
+.md-main-color-btn::before,
+.md-main-color-btn::after {
+    display: none !important;
+    content: none !important;
+}
+
+.first__btn:hover,
+.first__content .md-main-color-btn:hover {
+    background: #FFFFFF !important;
+    border-color: #FFFFFF !important;
+    color: var(--at-obsidian) !important;
+    transform: none !important;
+}
+
+.first__btn:hover span,
+.first__content .md-main-color-btn:hover span {
+    color: var(--at-obsidian) !important;
+}
+
+/* ---------- Open Gallery Quiz Canvas (NO boxed card!) ---------- */
+.calc-price {
+    background: var(--at-canvas) !important;
+    padding: 96px 32px 120px !important;
+}
+
+.calc-price > .wrapper {
+    max-width: 1180px !important;
+    margin: 0 auto !important;
+}
+
+.calc-price__title.md-main-title {
+    font-family: var(--at-serif) !important;
+    font-size: clamp(34px, 3.6vw, 50px) !important;
+    font-weight: 500 !important;
+    line-height: 1.08 !important;
+    color: var(--at-ink) !important;
+    letter-spacing: -0.01em !important;
+    text-align: center !important;
+    margin: 0 0 12px !important;
+}
+
+.calc-price__text {
+    font-family: var(--at-sans) !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.04em !important;
+    color: var(--at-muted) !important;
+    text-align: center !important;
+    margin-bottom: 56px !important;
+}
+
+.calc-price__container {
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    display: block !important;
+}
+
+.calc-price__quiz,
+.calc-price__quiz.full {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    max-width: 1080px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+}
+
+/* ---------- Hairline Progress Track (ZERO diagonal stripes!) ---------- */
+.quiz-progress {
+    background: var(--at-hairline) !important;
+    background-image: none !important;
+    height: 1px !important;
+    border-radius: 0 !important;
+    margin: 0 0 54px !important;
+    position: relative !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+}
+
+.quiz-progress .progress-bar,
+.quiz-progress .progress-bar::before,
+.quiz-progress .progress-bar::after {
+    background-image: none !important;
+    animation: none !important;
+}
+
+.quiz-progress .progress-bar {
+    background: var(--at-brass) !important;
+    height: 2px !important;
+    border-radius: 0 !important;
+    top: -0.5px !important;
+    transition: width 0.55s var(--at-ease) !important;
+}
+
+.quiz-progress .progress-text {
+    position: absolute !important;
+    right: 0 !important;
+    top: -28px !important;
+    left: auto !important;
+    transform: none !important;
+    font-family: var(--at-sans) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.16em !important;
+    text-transform: uppercase !important;
+    color: var(--at-muted) !important;
+    background: transparent !important;
+    text-shadow: none !important;
+}
+
+/* ---------- Question Header ---------- */
+.question-title {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 14px !important;
+    margin-bottom: 46px !important;
+}
+
+.question-title span {
+    background: transparent !important;
+    border: none !important;
+    color: var(--at-brass) !important;
+    font-family: var(--at-sans) !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.24em !important;
+    text-transform: uppercase !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: auto !important;
+    height: auto !important;
+}
+
+.question-title p {
+    font-family: var(--at-serif) !important;
+    font-size: clamp(28px, 3vw, 42px) !important;
+    font-weight: 500 !important;
+    line-height: 1.14 !important;
+    color: var(--at-ink) !important;
+    margin: 0 !important;
+    max-width: 760px !important;
+}
+
+/* ---------- Smooth Step Transition ---------- */
+.quiz-question.active {
+    animation: atFadeUp 0.5s var(--at-ease) both;
+}
+
+@keyframes atFadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Sharp Gallery Photo Cards (Q1–Q7) ---------- */
+.calc-price__quiz .answers-container .container-flex {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 32px 24px !important;
+    width: 100% !important;
+    align-items: stretch !important;
+}
+
+.quiz-question[data-question-id="2"] .answers-container .container-flex,
+.quiz-question[data-question-id="4"] .answers-container .container-flex,
+.quiz-question[data-question-id="5"] .answers-container .container-flex,
+.quiz-question[data-question-id="6"] .answers-container .container-flex,
+.quiz-question[data-question-id="7"] .answers-container .container-flex {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    max-width: 760px !important;
+    margin: 0 auto !important;
+}
+
+.calc-price__quiz .answers-wrap {
+    width: auto !important;
+    max-width: none !important;
+    flex: none !important;
+    margin: 0 !important;
+    display: flex !important;
+    height: 100% !important;
+}
+
+.calc-price__quiz .answers-item {
+    background: var(--at-surface) !important;
+    border: 1px solid var(--at-hairline) !important;
+    border-radius: 0 !important;
+    padding: 0 0 18px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: 100% !important;
+    box-shadow: none !important;
+    position: relative !important;
+    transition: border-color 0.35s var(--at-ease), background-color 0.35s var(--at-ease) !important;
+}
+
+.calc-price__quiz .answers-item:hover {
+    border-color: var(--at-brass) !important;
+    background: #FFFFFF !important;
+    transform: none !important;
+}
+
+.calc-price__quiz .answers-item.checked,
+.calc-price__quiz .answers-item.active {
+    border-color: var(--at-obsidian) !important;
+    background: #FFFFFF !important;
+    box-shadow: inset 0 0 0 1px var(--at-obsidian) !important;
+}
+
+.calc-price__quiz .answers-item__img {
+    border-radius: 0 !important;
+    aspect-ratio: 3 / 2 !important;
+    height: auto !important;
+    overflow: hidden !important;
+    background: var(--at-canvas-alt) !important;
+    border: none !important;
+}
+
+.calc-price__quiz .answers-item__img img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    transition: transform 0.65s var(--at-ease) !important;
+}
+
+.calc-price__quiz .answers-item:hover .answers-item__img img {
+    transform: scale(1.045) !important;
+}
+
+/* Crisp corner square indicator instead of floating white bubble */
+.calc-price__quiz .answers-item__icon {
+    position: absolute !important;
+    top: 12px !important;
+    right: 12px !important;
+    left: auto !important;
+    bottom: auto !important;
+    margin: 0 !important;
+    width: 24px !important;
+    height: 24px !important;
+    border-radius: 0 !important;
+    background: rgba(255, 255, 255, 0.88) !important;
+    border: 1px solid rgba(25, 24, 21, 0.25) !important;
+    box-shadow: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 3 !important;
+    transition: background-color 0.25s var(--at-ease), border-color 0.25s var(--at-ease) !important;
+}
+
+.calc-price__quiz .answers-item.checked .answers-item__icon {
+    background: var(--at-obsidian) !important;
+    border-color: var(--at-obsidian) !important;
+}
+
+.calc-price__quiz .answers-item__text {
+    font-family: var(--at-sans) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.04em !important;
+    color: var(--at-ink) !important;
+    padding: 18px 16px 0 !important;
+    line-height: 1.4 !important;
+    text-align: center !important;
+    margin: auto 0 !important;
+}
+
+.calc-price__quiz .answers-item.checked .answers-item__text {
+    font-weight: 700 !important;
+    color: var(--at-obsidian) !important;
+}
+
+.vsem-dom-sub {
+    color: var(--at-muted) !important;
+    font-size: 11px !important;
+    letter-spacing: 0.02em !important;
+}
+
+.vsem-dom-rec {
+    color: var(--at-brass) !important;
+    font-weight: 700 !important;
+}
+
+/* ---------- Q8 Inline Chip Cards (Architectural Edition) ---------- */
+.vsem-dom-v1-grid {
+    gap: 28px 22px !important;
+}
+
+.vd-card {
+    background: var(--at-surface) !important;
+    border: 1px solid var(--at-hairline) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transition: border-color 0.3s var(--at-ease), background-color 0.3s var(--at-ease) !important;
+}
+
+.vd-card:hover {
+    border-color: var(--at-brass) !important;
+    background: #FFFFFF !important;
+    transform: none !important;
+}
+
+.vd-card.selected {
+    border-color: var(--at-obsidian) !important;
+    background: #FFFFFF !important;
+    box-shadow: inset 0 0 0 1px var(--at-obsidian) !important;
+}
+
+.vd-card__check {
+    top: 12px !important;
+    right: 12px !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    width: 24px !important;
+    height: 24px !important;
+    border-radius: 0 !important;
+    background: rgba(255, 255, 255, 0.88) !important;
+    border: 1px solid rgba(25, 24, 21, 0.25) !important;
+    color: rgba(25, 24, 21, 0.35) !important;
+}
+
+.vd-card.selected .vd-card__check {
+    background: var(--at-obsidian) !important;
+    border-color: var(--at-obsidian) !important;
+    color: #FFFFFF !important;
+}
+
+.vd-card__label {
+    font-family: var(--at-sans) !important;
+    font-size: 13px !important;
+    letter-spacing: 0.03em !important;
+    color: var(--at-ink) !important;
+    padding: 16px 12px 14px !important;
+}
+
+.vd-card.selected .vd-card__label {
+    color: var(--at-obsidian) !important;
+    font-weight: 700 !important;
+}
+
+.vd-card__hint {
+    color: var(--at-brass) !important;
+    font-size: 11px !important;
+    letter-spacing: 0.04em !important;
+}
+
+.vd-card__options {
+    background: var(--at-canvas-alt) !important;
+    border-top: 1px solid var(--at-hairline) !important;
+    padding: 12px 12px 14px !important;
+}
+
+.vd-opt-label {
+    color: var(--at-muted) !important;
+    font-size: 10px !important;
+    letter-spacing: 0.14em !important;
+}
+
+.vd-chip {
+    border-radius: 0 !important;
+    border: 1px solid var(--at-hairline) !important;
+    background: #FFFFFF !important;
+    color: var(--at-ink) !important;
+    font-family: var(--at-sans) !important;
+    font-size: 11px !important;
+    padding: 6px 11px !important;
+    letter-spacing: 0.03em !important;
+}
+
+.vd-chip:hover { border-color: var(--at-obsidian) !important; }
+
+.vd-chip.active {
+    background: var(--at-obsidian) !important;
+    border-color: var(--at-obsidian) !important;
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+}
+
+/* ---------- Architectural Back / Next Controls ---------- */
+.calc-price__quiz .question-control {
+    margin-top: 52px !important;
+    padding-top: 28px !important;
+    border-top: 1px solid var(--at-hairline) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+.question-control__btn.prev-btn {
+    background: transparent !important;
+    border: 1px solid var(--at-hairline) !important;
+    color: var(--at-ink) !important;
+    border-radius: 0 !important;
+    padding: 15px 34px !important;
+    font-family: var(--at-sans) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.2em !important;
+    text-transform: uppercase !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    white-space: nowrap !important;
+    transition: border-color 0.25s ease, background-color 0.25s ease !important;
+}
+
+.question-control__btn.prev-btn:hover {
+    border-color: var(--at-obsidian) !important;
+    background: transparent !important;
+}
+
+.question-control__btn.next-btn {
+    background: var(--at-obsidian) !important;
+    background-image: none !important;
+    border: 1px solid var(--at-obsidian) !important;
+    color: #FFFFFF !important;
+    border-radius: 0 !important;
+    padding: 15px 42px !important;
+    font-family: var(--at-sans) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.22em !important;
+    text-transform: uppercase !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    white-space: nowrap !important;
+    width: auto !important;
+    min-width: 170px !important;
+    box-shadow: none !important;
+    transition: background-color 0.3s var(--at-ease), opacity 0.25s ease !important;
+}
+
+.question-control__btn.next-btn:hover:not(.disabled) {
+    background: var(--at-brass) !important;
+    border-color: var(--at-brass) !important;
+}
+
+.question-control__btn.next-btn.disabled {
+    opacity: 0.32 !important;
+}
+
+.question-control__btn.next-btn span { color: #FFFFFF !important; }
+
+.btn-wrap__hint {
+    font-family: var(--at-sans) !important;
+    font-size: 11px !important;
+    letter-spacing: 0.04em !important;
+    color: var(--at-muted) !important;
+    background: var(--at-surface) !important;
+    border: 1px solid var(--at-hairline) !important;
+    border-radius: 0 !important;
+}
+
+/* ---------- Final Thank-You & Bespoke Spec Sheet ---------- */
+.vsem-dom-thanks {
+    padding: 12px 0 24px !important;
+    gap: 36px !important;
+}
+
+.vsem-dom-thanks__img-wrap {
+    max-width: 780px !important;
+    border-radius: 0 !important;
+    border: 1px solid var(--at-hairline) !important;
+    box-shadow: none !important;
+}
+
+.vsem-dom-thanks__title {
+    font-family: var(--at-serif) !important;
+    font-size: clamp(30px, 3.4vw, 44px) !important;
+    font-weight: 500 !important;
+    line-height: 1.16 !important;
+    color: var(--at-ink) !important;
+    max-width: 680px !important;
+}
+
+.at-spec {
+    width: 100%;
+    max-width: 780px;
+    margin: 6px auto 0;
+    border-top: 1px solid var(--at-obsidian);
+    text-align: left;
+}
+
+.at-spec__head {
+    font-family: var(--at-sans);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--at-brass);
+    padding: 20px 0 12px;
+}
+
+.at-spec__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--at-hairline);
+    font-size: 13px;
+}
+
+.at-spec__key {
+    color: var(--at-muted);
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+}
+
+.at-spec__val {
+    color: var(--at-ink);
+    font-weight: 600;
+    text-align: right;
+}
+
+/* ---------- Scroll-to-Top ---------- */
+.to-top {
+    background: var(--at-obsidian) !important;
+    border-radius: 0 !important;
+    border: 1px solid var(--at-brass-light) !important;
+    box-shadow: none !important;
+}
+
+/* ---------- Mobile Polish ---------- */
+@media only screen and (max-width: 768px) {
+    .first.md-first-style-2.md-dark-bg {
+        min-height: 82vh !important;
+        padding: 130px 20px 90px !important;
+    }
+    .vsem-dom-header-top { padding: 22px 20px 18px !important; }
+    .calc-price { padding: 60px 16px 80px !important; }
+    .calc-price__quiz .answers-container .container-flex {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 18px 12px !important;
+    }
+    .quiz-progress { margin-bottom: 38px !important; }
+    .at-spec__row { flex-direction: column; gap: 4px; }
+    .at-spec__val { text-align: left; }
+}
