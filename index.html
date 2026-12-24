@@ -1132,6 +1132,133 @@ footer {
     max-width: 620px;
     margin: 0 auto;
 }
+/* Q8 Variant 1 inline chip cards */
+.vsem-dom-v1-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+@media only screen and (max-width: 640px) {
+    .vsem-dom-v1-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+.vd-card {
+    border: 2px solid transparent;
+    background: #fafafa;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    display: flex;
+    flex-direction: column;
+}
+.vd-card:hover { border-color: #b7e2ba; }
+.vd-card.selected {
+    border-color: #1f8226;
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(31, 130, 38, 0.12);
+}
+.vd-card__top {
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+}
+.vd-card__img {
+    aspect-ratio: 3 / 2;
+    width: 100%;
+    overflow: hidden;
+    background: #eef1ef;
+}
+.vd-card__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.vd-card__check {
+    position: absolute;
+    left: 50%;
+    bottom: -12px;
+    transform: translateX(-50%);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #dfe5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ba59f;
+    transition: all 0.18s ease;
+}
+.vd-card.selected .vd-card__check {
+    background: #1f8226;
+    border-color: #1f8226;
+    color: #fff;
+}
+.vd-card__label {
+    padding: 18px 10px 12px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.3;
+    color: #1a1a1a;
+    cursor: pointer;
+}
+.vd-card.selected .vd-card__label { font-weight: 700; }
+.vd-card__hint {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: #18661e;
+    margin-top: 3px;
+}
+.vd-card__options {
+    display: none;
+    padding: 10px 10px 12px;
+    border-top: 1px dashed #c8dfc9;
+    background: #eef9ef;
+    flex-direction: column;
+    gap: 8px;
+}
+.vd-card.selected .vd-card__options { display: flex; }
+.vd-opt-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.vd-opt-label {
+    font-size: 11px;
+    color: #2f4431;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+.vd-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+.vd-chip {
+    border: 1px solid #b8d8ba;
+    background: #fff;
+    color: #1f3321;
+    padding: 5px 9px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.vd-chip:hover { border-color: #1f8226; }
+.vd-chip.active {
+    background: #1f8226;
+    border-color: #1f8226;
+    color: #fff;
+    font-weight: 700;
+}
 </style>
 </head>
 <style>
@@ -2001,176 +2128,26 @@ footer {
             		  
             
 <div class="quiz-question " data-question-id="8" data-question-step="8">
-                <div class="question-title">
-                    <span>Вопрос 8</span>
-                    <p>Что из этого будет у вас на кухне (выберите варианты и нажмите "Далее")</p>
-                </div>
-				<input type="hidden" name="title_8" value="Что из этого будет у вас на кухне (выберите варианты и нажмите "Далее")">
-                <div class="answers-container md-large-img md-multiple-selection">
-    <div class="container-flex">
-                <div class="answers-wrap">
-            <div class="answers-item" quizmultipleanswer_js>
-                <input type="checkbox" data-next="9" name="quetion_8[]" value="Холодильник отдельностоящий">
-                <div style="background-image: url(assets/wp-content/themes/theme/assets/img/content/quiz-bg.jpg);" class="answers-item__img rocket-lazyload" style="">
-                    <img alt="" src="assets/wp-content/uploads/2022/11/holod-otdeln.jpg">
-                </div>
-                <span class="answers-item__icon">
-                    <svg width="12" height="9" viewBox="0 0 12 9" fill="none"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M11.7861 1.24419L10.7287 0.209302C10.5861 0.0697674 10.4079 0 10.2059 0C10.004 0 9.82574 0.0697674 9.68317 0.209302L4.59802 5.18605L2.32871 2.95349C2.18614 2.81395 2.00792 2.74419 1.80594 2.74419C1.60396 2.74419 1.42574 2.81395 1.28317 2.95349L0.225743 3.98837C0.0712871 4.12791 0 4.30233 0 4.5C0 4.69767 0.0712871 4.87209 0.213861 5.01163L3.01782 7.75581L4.07525 8.7907C4.21782 8.93023 4.39604 9 4.59802 9C4.8 9 4.97822 8.93023 5.12079 8.7907L6.17822 7.75581L11.7861 2.26744C11.9287 2.12791 12 1.95349 12 1.75581C12 1.55814 11.9287 1.38372 11.7861 1.24419Z"
-                            fill="white" />
-                    </svg>
-                </span>
-                <p class="answers-item__text">Холодильник отдельностоящий</p>
-            </div>
-                    </div>
-                <div class="answers-wrap">
-            <div class="answers-item" quizmultipleanswer_js>
-                <input type="checkbox" data-next="9" name="quetion_8[]" value="Встроенный холодильник">
-                <div style="background-image: url(assets/wp-content/themes/theme/assets/img/content/quiz-bg.jpg);" class="answers-item__img rocket-lazyload" style="">
-                    <img alt="" src="assets/wp-content/uploads/2022/11/holod-vstroen.jpg">
-                </div>
-                <span class="answers-item__icon">
-                    <svg width="12" height="9" viewBox="0 0 12 9" fill="none"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M11.7861 1.24419L10.7287 0.209302C10.5861 0.0697674 10.4079 0 10.2059 0C10.004 0 9.82574 0.0697674 9.68317 0.209302L4.59802 5.18605L2.32871 2.95349C2.18614 2.81395 2.00792 2.74419 1.80594 2.74419C1.60396 2.74419 1.42574 2.81395 1.28317 2.95349L0.225743 3.98837C0.0712871 4.12791 0 4.30233 0 4.5C0 4.69767 0.0712871 4.87209 0.213861 5.01163L3.01782 7.75581L4.07525 8.7907C4.21782 8.93023 4.39604 9 4.59802 9C4.8 9 4.97822 8.93023 5.12079 8.7907L6.17822 7.75581L11.7861 2.26744C11.9287 2.12791 12 1.95349 12 1.75581C12 1.55814 11.9287 1.38372 11.7861 1.24419Z"
-                            fill="white" />
-                    </svg>
-                </span>
-                <p class="answers-item__text">Встроенный холодильник</p>
-            </div>
-                    </div>
-                <div class="answers-wrap">
-            <div class="answers-item" quizmultipleanswer_js>
-                <input type="checkbox" data-next="9" name="quetion_8[]" value="Посудомоечная машина ">
-                <div style="background-image: url(assets/wp-content/themes/theme/assets/img/content/quiz-bg.jpg);" class="answers-item__img rocket-lazyload" style="">
-                    <img alt="" src="assets/wp-content/uploads/2022/11/posudomoechn.jpg">
-                </div>
-                <span class="answers-item__icon">
-                    <svg width="12" height="9" viewBox="0 0 12 9" fill="none"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M11.7861 1.24419L10.7287 0.209302C10.5861 0.0697674 10.4079 0 10.2059 0C10.004 0 9.82574 0.0697674 9.68317 0.209302L4.59802 5.18605L2.32871 2.95349C2.18614 2.81395 2.00792 2.74419 1.80594 2.74419C1.60396 2.74419 1.42574 2.81395 1.28317 2.95349L0.225743 3.98837C0.0712871 4.12791 0 4.30233 0 4.5C0 4.69767 0.0712871 4.87209 0.213861 5.01163L3.01782 7.75581L4.07525 8.7907C4.21782 8.93023 4.39604 9 4.59802 9C4.8 9 4.97822 8.93023 5.12079 8.7907L6.17822 7.75581L11.7861 2.26744C11.9287 2.12791 12 1.95349 12 1.75581C12 1.55814 11.9287 1.38372 11.7861 1.24419Z"
-                            fill="white" />
-                    </svg>
-                </span>
-                <p class="answers-item__text">Посудомоечная машина </p>
-            </div>
-                    </div>
-                <div class="answers-wrap">
-            <div class="answers-item" quizmultipleanswer_js>
-                <input type="checkbox" data-next="9" name="quetion_8[]" value="Духовой шкаф">
-                <div style="background-image: url(assets/wp-content/themes/theme/assets/img/content/quiz-bg.jpg);" class="answers-item__img rocket-lazyload" style="">
-                    <img alt="" src="assets/wp-content/uploads/2022/11/hduh.jpg">
-                </div>
-                <span class="answers-item__icon">
-                    <svg width="12" height="9" viewBox="0 0 12 9" fill="none"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M11.7861 1.24419L10.7287 0.209302C10.5861 0.0697674 10.4079 0 10.2059 0C10.004 0 9.82574 0.0697674 9.68317 0.209302L4.59802 5.18605L2.32871 2.95349C2.18614 2.81395 2.00792 2.74419 1.80594 2.74419C1.60396 2.74419 1.42574 2.81395 1.28317 2.95349L0.225743 3.98837C0.0712871 4.12791 0 4.30233 0 4.5C0 4.69767 0.0712871 4.87209 0.213861 5.01163L3.01782 7.75581L4.07525 8.7907C4.21782 8.93023 4.39604 9 4.59802 9C4.8 9 4.97822 8.93023 5.12079 8.7907L6.17822 7.75581L11.7861 2.26744C11.9287 2.12791 12 1.95349 12 1.75581C12 1.55814 11.9287 1.38372 11.7861 1.24419Z"
-                            fill="white" />
-                    </svg>
-                </span>
-                <p class="answers-item__text">Духовой шкаф</p>
-            </div>
-                    </div>
-                <div class="answers-wrap">
-            <div class="answers-item" quizmultipleanswer_js>
-                <input type="checkbox" data-next="9" name="quetion_8[]" value="Встроенная варочная панель">
-                <div style="background-image: url(assets/wp-content/themes/theme/assets/img/content/quiz-bg.jpg);" class="answers-item__img rocket-lazyload" style="">
-                    <img alt="" src="assets/wp-content/uploads/2022/11/hvar.png">
-                </div>
-                <span class="answers-item__icon">
-                    <svg width="12" height="9" viewBox="0 0 12 9" fill="none"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M11.7861 1.24419L10.7287 0.209302C10.5861 0.0697674 10.4079 0 10.2059 0C10.004 0 9.82574 0.0697674 9.68317 0.209302L4.59802 5.18605L2.32871 2.95349C2.18614 2.81395 2.00792 2.74419 1.80594 2.74419C1.60396 2.74419 1.42574 2.81395 1.28317 2.95349L0.225743 3.98837C0.0712871 4.12791 0 4.30233 0 4.5C0 4.69767 0.0712871 4.87209 0.213861 5.01163L3.01782 7.75581L4.07525 8.7907C4.21782 8.93023 4.39604 9 4.59802 9C4.8 9 4.97822 8.93023 5.12079 8.7907L6.17822 7.75581L11.7861 2.26744C11.9287 2.12791 12 1.95349 12 1.75581C12 1.55814 11.9287 1.38372 11.7861 1.24419Z"
-                            fill="white" />
-                    </svg>
-                </span>
-                <p class="answers-item__text">Встроенная варочная панель</p>
-            </div>
-                    </div>
-                <div class="answers-wrap">
-            <div class="answers-item" quizmultipleanswer_js>
-                <input type="checkbox" data-next="9" name="quetion_8[]" value="Подсветка">
-                <div style="background-image: url(assets/wp-content/themes/theme/assets/img/content/quiz-bg.jpg);" class="answers-item__img rocket-lazyload" style="">
-                    <img alt="" src="assets/wp-content/uploads/2022/11/hpodsv.webp">
-                </div>
-                <span class="answers-item__icon">
-                    <svg width="12" height="9" viewBox="0 0 12 9" fill="none"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M11.7861 1.24419L10.7287 0.209302C10.5861 0.0697674 10.4079 0 10.2059 0C10.004 0 9.82574 0.0697674 9.68317 0.209302L4.59802 5.18605L2.32871 2.95349C2.18614 2.81395 2.00792 2.74419 1.80594 2.74419C1.60396 2.74419 1.42574 2.81395 1.28317 2.95349L0.225743 3.98837C0.0712871 4.12791 0 4.30233 0 4.5C0 4.69767 0.0712871 4.87209 0.213861 5.01163L3.01782 7.75581L4.07525 8.7907C4.21782 8.93023 4.39604 9 4.59802 9C4.8 9 4.97822 8.93023 5.12079 8.7907L6.17822 7.75581L11.7861 2.26744C11.9287 2.12791 12 1.95349 12 1.75581C12 1.55814 11.9287 1.38372 11.7861 1.24419Z"
-                            fill="white" />
-                    </svg>
-                </span>
-                <p class="answers-item__text">Подсветка</p>
-            </div>
-                    </div>
-                <div class="answers-wrap">
-            <div class="answers-item" quizmultipleanswer_js>
-                <input type="checkbox" data-next="9" name="quetion_8[]" value="Плита отдельностоящая">
-                <div style="background-image: url(assets/wp-content/themes/theme/assets/img/content/quiz-bg.jpg);" class="answers-item__img rocket-lazyload" style="">
-                    <img alt="" src="assets/wp-content/uploads/2022/11/hplit.jpg">
-                </div>
-                <span class="answers-item__icon">
-                    <svg width="12" height="9" viewBox="0 0 12 9" fill="none"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M11.7861 1.24419L10.7287 0.209302C10.5861 0.0697674 10.4079 0 10.2059 0C10.004 0 9.82574 0.0697674 9.68317 0.209302L4.59802 5.18605L2.32871 2.95349C2.18614 2.81395 2.00792 2.74419 1.80594 2.74419C1.60396 2.74419 1.42574 2.81395 1.28317 2.95349L0.225743 3.98837C0.0712871 4.12791 0 4.30233 0 4.5C0 4.69767 0.0712871 4.87209 0.213861 5.01163L3.01782 7.75581L4.07525 8.7907C4.21782 8.93023 4.39604 9 4.59802 9C4.8 9 4.97822 8.93023 5.12079 8.7907L6.17822 7.75581L11.7861 2.26744C11.9287 2.12791 12 1.95349 12 1.75581C12 1.55814 11.9287 1.38372 11.7861 1.24419Z"
-                            fill="white" />
-                    </svg>
-                </span>
-                <p class="answers-item__text">Плита отдельностоящая</p>
-            </div>
-                    </div>
-        		
-                    <div class="answers-wrap">
-            <div class="answers-item" quizmultipleanswer_js>
-                <input type="checkbox" name="quetion_8[]" value="СВЧ">
-                <div class="answers-item__img">
-                    <img alt="СВЧ" src="assets/img/svch.jpg" style="width:100%;height:100%;object-fit:cover;display:block;">
-                </div>
-                <span class="answers-item__icon">
-                    <svg width="12" height="9" viewBox="0 0 12 9" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M11.7861 1.24419L10.7287 0.209302C10.5861 0.0697674 10.4079 0 10.2059 0C10.004 0 9.82574 0.0697674 9.68317 0.209302L4.59802 5.18605L2.32871 2.95349C2.18614 2.81395 2.00792 2.74419 1.80594 2.74419C1.60396 2.74419 1.42574 2.81395 1.28317 2.95349L0.225743 3.98837C0.0712871 4.12791 0 4.30233 0 4.5C0 4.69767 0.0712871 4.87209 0.213861 5.01163L3.01782 7.75581L4.07525 8.7907C4.21782 8.93023 4.39604 9 4.59802 9C4.8 9 4.97822 8.93023 5.12079 8.7907L6.17822 7.75581L11.7861 2.26744C11.9287 2.12791 12 1.95349 12 1.75581C12 1.55814 11.9287 1.38372 11.7861 1.24419Z" fill="white" />
-                    </svg>
-                </span>
-                <p class="answers-item__text">СВЧ</p>
-            </div>
+    <div class="question-title">
+        <span>Вопрос 8</span>
+        <p>Что из этого будет у вас на кухне (выберите варианты и нажмите &quot;Далее&quot;)</p>
+    </div>
+    <input type="hidden" name="title_8" value="Что из этого будет у вас на кухне">
+    <div class="answers-container ">
+        <div class="vsem-dom-v1-grid" id="q8-v1-grid"></div>
+        <div id="q8-v1-inputs" style="display:none;"></div>
+    </div>
+    <div class="question-control">
+        <div class="btn-wrap">
+            <div class="question-control__btn prev-btn" data-target-question="7"><span>Назад</span></div>
         </div>
-                <div class="answers-wrap">
-            <div class="answers-item" quizmultipleanswer_js>
-                <input type="checkbox" name="quetion_8[]" value="Встраиваемая СВЧ">
-                <div class="answers-item__img">
-                    <img alt="Встраиваемая СВЧ" src="assets/img/svch_builtin.jpg" style="width:100%;height:100%;object-fit:cover;display:block;">
-                </div>
-                <span class="answers-item__icon">
-                    <svg width="12" height="9" viewBox="0 0 12 9" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M11.7861 1.24419L10.7287 0.209302C10.5861 0.0697674 10.4079 0 10.2059 0C10.004 0 9.82574 0.0697674 9.68317 0.209302L4.59802 5.18605L2.32871 2.95349C2.18614 2.81395 2.00792 2.74419 1.80594 2.74419C1.60396 2.74419 1.42574 2.81395 1.28317 2.95349L0.225743 3.98837C0.0712871 4.12791 0 4.30233 0 4.5C0 4.69767 0.0712871 4.87209 0.213861 5.01163L3.01782 7.75581L4.07525 8.7907C4.21782 8.93023 4.39604 9 4.59802 9C4.8 9 4.97822 8.93023 5.12079 8.7907L6.17822 7.75581L11.7861 2.26744C11.9287 2.12791 12 1.95349 12 1.75581C12 1.55814 11.9287 1.38372 11.7861 1.24419Z" fill="white" />
-                    </svg>
-                </span>
-                <p class="answers-item__text">Встраиваемая СВЧ</p>
-            </div>
+        <div class="btn-wrap active">
+            <div class="question-control__btn next-btn md-main-color-btn disabled" id="q8-next-btn" data-target-question="9"><span>Далее</span></div>
+            <div class="btn-wrap__hint">Чтобы продолжить ответьте на вопрос выше</div>
         </div>
-            </div>
+    </div>
 </div>
-                <div class="question-control">
-    <div class="btn-wrap">
-        <div class="question-control__btn prev-btn" data-target-question="7"><span>Назад</span>
-        </div>
-    </div>
-    <div class="btn-wrap active">
-                <div class="question-control__btn next-btn md-main-color-btn disabled" data-target-question="9"><span>Далее</span>
-        </div>
-        <div class="btn-wrap__hint">Чтобы продолжить ответьте на вопрос выше</div>
-    </div>
-</div>            </div>
-            		  
-            
+
 <input type="hidden" name="total" value="8">
 <div class="quiz-question " data-question-id="9" data-question-step="9">
     <div class="vsem-dom-thanks">
@@ -2993,6 +2970,143 @@ footer {
 
 
 
-        </body>
+        <script id="vsem-dom-q8-v1">
+(function () {
+  var ITEMS = [
+    { id: 'fridge_free', label: 'Холодильник отдельностоящий', img: 'assets/wp-content/uploads/2022/11/holod-otdeln.jpg' },
+    { id: 'fridge_bi', label: 'Встроенный холодильник', img: 'assets/wp-content/uploads/2022/11/holod-vstroen.jpg' },
+    {
+      id: 'dishwasher',
+      label: 'Посудомоечная машина',
+      img: 'assets/wp-content/uploads/2022/11/posudomoechn.jpg',
+      hint: 'тип и ширина',
+      groups: [
+        { key: 'mount', title: 'Тип', values: ['Встраиваемая', 'Отдельностоящая'], def: 'Встраиваемая' },
+        { key: 'width', title: 'Ширина', values: ['450 мм', '600 мм'], def: '600 мм' }
+      ]
+    },
+    { id: 'oven', label: 'Духовой шкаф', img: 'assets/wp-content/uploads/2022/11/hduh.jpg' },
+    {
+      id: 'hob',
+      label: 'Варочная панель',
+      img: 'assets/wp-content/uploads/2022/11/hvar.png',
+      hint: 'тип и зоны',
+      groups: [
+        { key: 'kind', title: 'Тип', values: ['Индукционная', 'Газовая'], def: 'Индукционная' },
+        { key: 'zones', title: 'Зоны / конфорки', values: ['2 зоны', '3 зоны', '4 зоны'], def: '4 зоны' }
+      ]
+    },
+    { id: 'light', label: 'Подсветка', img: 'assets/wp-content/uploads/2022/11/hpodsv.webp' },
+    { id: 'stove', label: 'Плита отдельностоящая', img: 'assets/wp-content/uploads/2022/11/hplit.jpg' },
+    {
+      id: 'microwave',
+      label: 'СВЧ',
+      img: 'assets/img/svch.jpg',
+      hint: 'обычная / встраиваемая',
+      groups: [
+        { key: 'mount', title: 'Тип', values: ['Отдельностоящая', 'Встраиваемая'], def: 'Отдельностоящая' }
+      ]
+    },
+    {
+      id: 'washer',
+      label: 'Стиральная машина',
+      img: 'assets/img/washing_machine.jpg',
+      hint: 'стандарт / встраиваемая',
+      groups: [
+        { key: 'mount', title: 'Тип', values: ['Стандартная', 'Встраиваемая'], def: 'Стандартная' }
+      ]
+    }
+  ];
+
+  var CHECK_SVG = '<svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M11.7861 1.24419L10.7287 0.209302C10.5861 0.0697674 10.4079 0 10.2059 0C10.004 0 9.82574 0.0697674 9.68317 0.209302L4.59802 5.18605L2.32871 2.95349C2.18614 2.81395 2.00792 2.74419 1.80594 2.74419C1.60396 2.74419 1.42574 2.81395 1.28317 2.95349L0.225743 3.98837C0.0712871 4.12791 0 4.30233 0 4.5C0 4.69767 0.0712871 4.87209 0.213861 5.01163L3.01782 7.75581L4.07525 8.7907C4.21782 8.93023 4.39604 9 4.59802 9C4.8 9 4.97822 8.93023 5.12079 8.7907L6.17822 7.75581L11.7861 2.26744C11.9287 2.12791 12 1.95349 12 1.75581C12 1.55814 11.9287 1.38372 11.7861 1.24419Z" fill="currentColor"/></svg>';
+
+  var state = { selected: {}, opts: {} };
+  ITEMS.forEach(function (item) {
+    if (item.groups) {
+      state.opts[item.id] = {};
+      item.groups.forEach(function (g) { state.opts[item.id][g.key] = g.def; });
+    }
+  });
+
+  function render() {
+    var grid = document.getElementById('q8-v1-grid');
+    var inputsBox = document.getElementById('q8-v1-inputs');
+    var nextBtn = document.getElementById('q8-next-btn');
+    if (!grid || !inputsBox) return;
+
+    grid.innerHTML = ITEMS.map(function (item) {
+      var sel = !!state.selected[item.id];
+      var img = (item.id === 'microwave' && state.opts.microwave.mount === 'Встраиваемая')
+        ? 'assets/img/svch_builtin.jpg'
+        : item.img;
+      var optsHtml = '';
+      if (item.groups) {
+        optsHtml = '<div class="vd-card__options">' + item.groups.map(function (g) {
+          var chips = g.values.map(function (v) {
+            var active = state.opts[item.id][g.key] === v ? ' active' : '';
+            return '<button type="button" class="vd-chip' + active + '" data-item="' + item.id + '" data-key="' + g.key + '" data-val="' + v + '">' + v + '</button>';
+          }).join('');
+          return '<div class="vd-opt-group"><span class="vd-opt-label">' + g.title + '</span><div class="vd-chips">' + chips + '</div></div>';
+        }).join('') + '</div>';
+      }
+      return (
+        '<div class="vd-card' + (sel ? ' selected' : '') + '">' +
+          '<div class="vd-card__top" data-toggle="' + item.id + '">' +
+            '<div class="vd-card__img"><img src="' + img + '" alt="' + item.label + '"></div>' +
+            '<span class="vd-card__check">' + CHECK_SVG + '</span>' +
+          '</div>' +
+          '<div class="vd-card__label" data-toggle="' + item.id + '">' +
+            item.label +
+            (item.hint ? '<span class="vd-card__hint">+ ' + item.hint + '</span>' : '') +
+          '</div>' +
+          optsHtml +
+        '</div>'
+      );
+    }).join('');
+
+    var chosen = [];
+    ITEMS.forEach(function (item) {
+      if (!state.selected[item.id]) return;
+      if (!item.groups) {
+        chosen.push(item.label);
+      } else {
+        var d = item.groups.map(function (g) { return state.opts[item.id][g.key]; }).join(', ');
+        chosen.push(item.label + ' (' + d + ')');
+      }
+    });
+    inputsBox.innerHTML = chosen.map(function (val) {
+      return '<input type="checkbox" name="quetion_8[]" value="' + val.replace(/"/g, '&quot;') + '" checked>';
+    }).join('');
+
+    if (nextBtn) {
+      if (chosen.length > 0) {
+        nextBtn.classList.remove('disabled');
+        if (nextBtn.parentElement) nextBtn.parentElement.classList.remove('active');
+      } else {
+        nextBtn.classList.add('disabled');
+        if (nextBtn.parentElement) nextBtn.parentElement.classList.add('active');
+      }
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var tog = e.target.closest('#q8-v1-grid [data-toggle]');
+    if (tog) {
+      var id = tog.getAttribute('data-toggle');
+      state.selected[id] = !state.selected[id];
+      render();
+      return;
+    }
+    var chip = e.target.closest('#q8-v1-grid .vd-chip');
+    if (chip) {
+      state.opts[chip.getAttribute('data-item')][chip.getAttribute('data-key')] = chip.getAttribute('data-val');
+      render();
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
 
 </html>                             
