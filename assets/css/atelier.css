@@ -1096,6 +1096,115 @@ body.at-quiz-open .at-quiz-topbar {
     }
 }
 
+/* ---------- Refined Compact Back / Next Buttons ---------- */
+.calc-price__quiz .question-control {
+    margin-top: 14px !important;
+    padding-top: 12px !important;
+}
+
+.question-control__btn.prev-btn,
+.question-control__btn.prev-btn:hover {
+    height: 42px !important;
+    min-width: 124px !important;
+    width: auto !important;
+    padding: 0 22px !important;
+    font-size: 11px !important;
+    letter-spacing: 0.16em !important;
+    line-height: 1 !important;
+}
+
+.question-control__btn.next-btn,
+.question-control__btn.next-btn:hover {
+    height: 42px !important;
+    min-width: 138px !important;
+    width: auto !important;
+    padding: 0 26px !important;
+    font-size: 11px !important;
+    letter-spacing: 0.16em !important;
+    line-height: 1 !important;
+}
+
+/* ---------- Q8: Larger Equal-Height Cards & Symmetric Chip Grids ---------- */
+.calc-price > .wrapper {
+    max-width: 1340px !important;
+}
+
+.calc-price__quiz,
+.calc-price__quiz.full {
+    max-width: 1280px !important;
+}
+
+.vsem-dom-v1-grid {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 14px 14px !important;
+    align-items: stretch !important;
+    width: 100% !important;
+}
+
+@media only screen and (max-width: 1100px) {
+    .vsem-dom-v1-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+}
+
+@media only screen and (max-width: 640px) {
+    .vsem-dom-v1-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+    }
+}
+
+.vd-card {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+}
+
+.vd-card__img {
+    height: clamp(104px, 16vh, 146px) !important;
+    aspect-ratio: auto !important;
+}
+
+.vd-card__label {
+    font-size: 12px !important;
+    padding: 10px 8px 10px !important;
+    line-height: 1.28 !important;
+    min-height: 48px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.vd-card__options {
+    padding: 9px 9px 10px !important;
+    gap: 7px !important;
+    margin-top: auto !important;
+}
+
+.vd-chips {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+    width: 100% !important;
+}
+
+.vd-chips:has(> :nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+.vd-chip {
+    width: 100% !important;
+    text-align: center !important;
+    font-size: 9.2px !important;
+    letter-spacing: 0 !important;
+    padding: 6px 2px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
 /* ---------- Kill all legacy exit-intent / lt-kuhni popups ---------- */
 .popup,
 .popup.active,
