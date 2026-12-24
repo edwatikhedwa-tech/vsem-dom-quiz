@@ -1,10 +1,51 @@
 /* ==========================================================================
    ВСЕМ ДОМ — Atelier Editorial Enhancement
-   Adds quiet "01 / 09" numbering and validates Step 9 (Name + Surname).
-   Spec sheet removed per owner request.
+   Two-screen architecture:
+   - Landing view: pure 100vh hero with zero scroll and nothing underneath.
+   - Quiz view: hero hidden, clean topbar ("ВСЕМ ДОМ" + "← На главную"),
+     steps "01 / 09" … "09 / 09" (Name + Surname), final thank-you screen.
    ========================================================================== */
 (function () {
     var total = 9;
+
+    function openQuiz() {
+        document.body.classList.add('at-quiz-open');
+        window.scrollTo(0, 0);
+    }
+
+    function closeQuiz() {
+        document.body.classList.remove('at-quiz-open');
+        window.scrollTo(0, 0);
+    }
+
+    function ensureQuizTopbar() {
+        var section = document.querySelector('.calc-price > .wrapper');
+        if (!section || document.querySelector('.at-quiz-topbar')) return;
+
+        var bar = document.createElement('div');
+        bar.className = 'at-quiz-topbar';
+        bar.innerHTML =
+            '<a class="at-quiz-topbar__brand" href="#top" id="at-brand-home">Всем дом</a>' +
+            '<button type="button" class="at-quiz-topbar__back" id="at-btn-home">← На главную</button>';
+        section.insertBefore(bar, section.firstChild);
+
+        document.getElementById('at-brand-home').addEventListener('click', function (e) {
+            e.preventDefault();
+            closeQuiz();
+        });
+        document.getElementById('at-btn-home').addEventListener('click', closeQuiz);
+    }
+
+    function wireHeroStartButton() {
+        var triggers = document.querySelectorAll('.first__btn, .first__content a, .first__content button');
+        triggers.forEach(function (el) {
+            el.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                openQuiz();
+            }, true);
+        });
+    }
 
     function updateStepBadges() {
         for (var i = 1; i <= total; i++) {
@@ -39,8 +80,11 @@
     }
 
     function init() {
+        ensureQuizTopbar();
+        wireHeroStartButton();
         updateStepBadges();
         wireNameStep();
+        if (window.location.hash === '#quiz') openQuiz();
     }
 
     if (document.readyState === 'loading') {

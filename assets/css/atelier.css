@@ -810,6 +810,93 @@ html, body {
     }
 }
 
+/* ---------- Mode 1: Full-Viewport Landing (no quiz below!) ---------- */
+body:not(.at-quiz-open) {
+    overflow: hidden !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+}
+
+body:not(.at-quiz-open) .first.md-first-style-2.md-dark-bg {
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    padding: 120px 32px 60px !important;
+}
+
+body:not(.at-quiz-open) .calc-price {
+    display: none !important;
+}
+
+/* ---------- Mode 2: Full-Screen Quiz Only (hero hidden!) ---------- */
+body.at-quiz-open {
+    overflow-y: auto !important;
+    height: auto !important;
+    background: var(--at-canvas) !important;
+}
+
+body.at-quiz-open .header,
+body.at-quiz-open .first.md-first-style-2.md-dark-bg {
+    display: none !important;
+}
+
+body.at-quiz-open .calc-price {
+    display: block !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    padding: 36px 32px 84px !important;
+}
+
+body.at-quiz-open .calc-price__title.md-main-title,
+body.at-quiz-open .calc-price__text {
+    display: none !important;
+}
+
+.at-quiz-topbar {
+    display: none;
+    max-width: 1080px;
+    margin: 0 auto 32px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--at-hairline);
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+body.at-quiz-open .at-quiz-topbar {
+    display: flex;
+}
+
+.at-quiz-topbar__brand {
+    font-family: var(--at-serif);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--at-ink);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.at-quiz-topbar__back {
+    font-family: var(--at-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--at-muted);
+    background: transparent;
+    border: none;
+    padding: 6px 0;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.at-quiz-topbar__back:hover {
+    color: var(--at-ink);
+}
+
 /* ---------- Kill all legacy exit-intent / lt-kuhni popups ---------- */
 .popup,
 .popup.active,
