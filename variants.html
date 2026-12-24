@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сравнение вариантов — Всем дом</title>
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      src: url('assets/wp-content/themes/theme/assets/fonts/Inter/Inter-Regular.woff') format('woff');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('assets/wp-content/themes/theme/assets/fonts/Inter/Inter-Bold.woff') format('woff');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --green: #31B939;
+      --green-dark: #259b2c;
+      --green-soft: #eef9ef;
+      --text: #1a1a1a;
+      --muted: #66706b;
+      --bg: #f6f7f6;
+      --card: #ffffff;
+      --border: #e3e7e4;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      padding-bottom: 60px;
+    }
+
+    .topbar {
+      background: #1d1f1e;
+      color: #fff;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar__inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-block;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+      padding: 5px 12px;
+      border: 2px solid rgba(255,255,255,0.85);
+      border-radius: 6px;
+    }
+    .back-link {
+      color: #d6dcd8;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .back-link:hover { color: #fff; }
+
+    .container {
+      max-width: 1020px;
+      margin: 28px auto 0;
+      padding: 0 16px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .intro h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 2.8vw, 30px);
+      font-weight: 700;
+    }
+    .intro p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover { border-color: var(--green); }
+    .tab-btn.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(49, 185, 57, 0.22);
+    }
+
+    .panel {
+      display: none;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+    }
+    .panel.active { display: block; }
+
+    .q-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .q-badge {
+      background: var(--green);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .q-title {
+      font-size: clamp(18px, 2vw, 22px);
+      font-weight: 700;
+      margin: 0;
+    }
+    .q-sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin: -12px 0 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 720px) {
+      .panel { padding: 18px 14px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    }
+
+    .card {
+      border: 2px solid transparent;
+      background: #fafafa;
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      border-color: #c5e8c7;
+    }
+    .card.selected {
+      border-color: var(--green);
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(49, 185, 57, 0.12);
+    }
+
+    .card__top {
+      cursor: pointer;
+      position: relative;
+      user-select: none;
+    }
+    .card__img {
+      aspect-ratio: 3 / 2;
+      width: 100%;
+      overflow: hidden;
+      background: #eef1ef;
+    }
+    .card__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card__check {
+      position: absolute;
+      left: 50%;
+      bottom: -12px;
+      transform: translateX(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #dfe5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #c4ccc7;
+      transition: all 0.18s ease;
+    }
+    .card.selected .card__check {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+    .card__label {
+      padding: 18px 10px 12px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text);
+    }
+    .card.selected .card__label {
+      font-weight: 700;
+    }
+    .card__hint {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--green-dark);
+      margin-top: 2px;
+    }
+
+    /* Inline chips inside card (Variant 1) */
+    .card__options {
+      display: none;
+      padding: 10px 10px 12px;
+      border-top: 1px dashed #d7e7d8;
+      background: var(--green-soft);
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card.selected .card__options {
+      display: flex;
+    }
+    .opt-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .opt-group__label {
+      font-size: 11px;
+      color: #4f6351;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .chip {
+      border: 1px solid #c4dec6;
+      background: #fff;
+      color: #243326;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip:hover { border-color: var(--green); }
+    .chip.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    /* Variant 2: step 2 rows */
+    .step-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .step-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eef1ef;
+      color: #55615b;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .step-pill.active {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .config-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .config-row {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: #fcfdfc;
+      flex-wrap: wrap;
+    }
+    .config-row__thumb {
+      width: 96px;
+      height: 64px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .config-row__body {
+      flex: 1;
+      min-width: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .config-row__title {
+      font-weight: 700;
+      font-size: 15px;
+      margin: 0;
+    }
+    .config-row__groups {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .empty-note {
+      padding: 26px;
+      text-align: center;
+      color: var(--muted);
+      background: #fafafa;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .btn-primary {
+      background: var(--green);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--green-dark); }
+    .btn-secondary {
+      background: #eef1ef;
+      color: var(--text);
+    }
+    .btn-secondary:hover { background: #e1e6e3; }
+
+    .summary {
+      margin-top: 22px;
+      padding: 16px;
+      background: #f5f9f5;
+      border: 1px solid #d5ebd6;
+      border-radius: 12px;
+    }
+    .summary__title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--green-dark);
+      margin-bottom: 8px;
+    }
+    .summary__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 24px;
+    }
+    .tag {
+      background: #fff;
+      border: 1px solid #cfe7d0;
+      color: #1f3321;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .tag-empty {
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a href="index.html" class="brand">Всем дом</a>
+    <a href="index.html" class="back-link">← Вернуться к основному квизу</a>
+  </div>
+</header>
+
+<main class="container">
+  <div class="intro">
+    <h1>Два варианта блока «Техника на кухне»</h1>
+    <p>Основной квиз не затронут — здесь можно поклацать оба варианта и сравнить, какой удобнее.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="v1">Вариант 1 — чипы прямо в карточках</button>
+    <button class="tab-btn" data-tab="v2">Вариант 2 — отдельный мини-шаг</button>
+  </div>
+
+  <!-- ================= VARIANT 1 ================= -->
+  <section class="panel active" id="panel-v1">
+    <div class="q-head">
+      <span class="q-badge">Вопрос 8</span>
+      <h2 class="q-title">Что из этого будет у вас на кухне?</h2>
+    </div>
+    <p class="q-sub">Отметьте нужную технику — у позиций с размерами или типами уточнения откроются прямо внутри карточки.</p>
+
+    <div class="grid" id="v1-grid"></div>
+
+    <div class="summary">
+      <div class="summary__title">Что улетит в заявку (предпросмотр):</div>
+      <div class="summary__tags" id="v1-summary"></div>
+    </div>
+  </section>
+
+  <!-- ================= VARIANT 2 ================= -->
+  <section class="panel" id="panel-v2">
+    <div class="step-bar">
+      <span class="step-pill active" id="v2-pill-1">Шаг 8.1 — выбор техники</span>
+      <span>→</span>
+      <span class="step-pill" id="v2-pill-2">Шаг 8.2 — размеры и типы</span>
+    </div>
+
+    <div id="v2-step-1">
+      <div class="q-head">
+        <span class="q-badge">Вопрос 8</span>
+        <h2 class="q-title">Какая техника будет у вас на кухне?</h2>
+      </div>
+      <p class="q-sub">Сначала выберите только типы техники (быстро и без лишних деталей).</p>
+      <div class="grid" id="v2-grid"></div>
+      <div class="actions">
+        <span></span>
+        <button class="btn btn-primary" id="v2-to-step2">Далее — уточнить параметры →</button>
+      </div>
+    </div>
+
+    <div id="v2-step-2" style="display:none;">
+      <div class="q-head">
+        <span class="q-badge">Уточнение</span>
+        <h2 class="q-title">Уточните параметры выбранной техники</h2>
+      </div>
+      <p class="q-sub">Показаны только те позиции, которые вы отметили на предыдущем шаге.</p>
+      <div class="config-list" id="v2-config"></div>
+      <div class="actions">
+        <button class="btn btn-secondary" id="v2-back-step1">← Назад к выбору техники</button>
+      </div>
+    </div>
+
+    <div class="summary">
+      <div class="summary__title">Что улетит в заявку (предпросмотр):</div>
+      <div class="summary__tags" id="v2-summary"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const ITEMS = [
+  { id: 'fridge_free', label: 'Холодильник отдельностоящий', img: 'assets/wp-content/uploads/2022/11/holod-otdeln.jpg' },
+  { id: 'fridge_bi', label: 'Встроенный холодильник', img: 'assets/wp-content/uploads/2022/11/holod-vstroen.jpg' },
+  {
+    id: 'dishwasher',
+    label: 'Посудомоечная машина',
+    img: 'assets/wp-content/uploads/2022/11/posudomoechn.jpg',
+    hint: 'тип и ширина',
+    groups: [
+      { key: 'mount', title: 'Тип', values: ['Встраиваемая', 'Отдельностоящая'], def: 'Встраиваемая' },
+      { key: 'width', title: 'Ширина', values: ['450 мм', '600 мм'], def: '600 мм' }
+    ]
+  },
+  { id: 'oven', label: 'Духовой шкаф', img: 'assets/wp-content/uploads/2022/11/hduh.jpg' },
+  {
+    id: 'hob',
+    label: 'Варочная панель',
+    img: 'assets/wp-content/uploads/2022/11/hvar.png',
+    hint: 'тип и зоны',
+    groups: [
+      { key: 'kind', title: 'Тип', values: ['Индукционная', 'Газовая'], def: 'Индукционная' },
+      {
+        key: 'zones',
+        title: 'Зоны / конфорки',
+        by: {
+          kind: {
+            'Индукционная': ['3 зоны', '4 зоны'],
+            'Газовая': ['2 зоны', '3 зоны', '4 зоны']
+          }
+        },
+        def: '4 зоны'
+      }
+    ]
+  },
+  { id: 'light', label: 'Подсветка', img: 'assets/wp-content/uploads/2022/11/hpodsv.webp' },
+  { id: 'stove', label: 'Плита отдельностоящая', img: 'assets/wp-content/uploads/2022/11/hplit.jpg' },
+  {
+    id: 'microwave',
+    label: 'СВЧ',
+    img: 'assets/img/svch.jpg',
+    hint: 'обычная / встраиваемая',
+    groups: [
+      { key: 'mount', title: 'Тип', values: ['Отдельностоящая', 'Встраиваемая'], def: 'Отдельностоящая' }
+    ]
+  },
+  {
+    id: 'washer',
+    label: 'Стиральная машина',
+    img: 'assets/img/washing_machine.jpg',
+    hint: 'стандарт / встраиваемая',
+    groups: [
+      { key: 'mount', title: 'Тип', values: ['Стандартная', 'Встраиваемая'], def: 'Стандартная' }
+    ]
+  }
+];
+
+const CHECK_SVG = `<svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M11.7861 1.24419L10.7287 0.209302C10.5861 0.0697674 10.4079 0 10.2059 0C10.004 0 9.82574 0.0697674 9.68317 0.209302L4.59802 5.18605L2.32871 2.95349C2.18614 2.81395 2.00792 2.74419 1.80594 2.74419C1.60396 2.74419 1.42574 2.81395 1.28317 2.95349L0.225743 3.98837C0.0712871 4.12791 0 4.30233 0 4.5C0 4.69767 0.0712871 4.87209 0.213861 5.01163L3.01782 7.75581L4.07525 8.7907C4.21782 8.93023 4.39604 9 4.59802 9C4.8 9 4.97822 8.93023 5.12079 8.7907L6.17822 7.75581L11.7861 2.26744C11.9287 2.12791 12 1.95349 12 1.75581C12 1.55814 11.9287 1.38372 11.7861 1.24419Z" fill="currentColor"/></svg>`;
+
+function createState() {
+  const s = { selected: {}, opts: {} };
+  ITEMS.forEach(item => {
+    if (item.groups) {
+      s.opts[item.id] = {};
+      item.groups.forEach(g => { s.opts[item.id][g.key] = g.def; });
+    }
+  });
+  return s;
+}
+
+const stateV1 = createState();
+const stateV2 = createState();
+
+// Pre-select a couple so user immediately sees how chips look in Variant 1
+stateV1.selected['dishwasher'] = true;
+stateV1.selected['hob'] = true;
+stateV2.selected['dishwasher'] = true;
+stateV2.selected['hob'] = true;
+stateV2.selected['washer'] = true;
+
+function getGroupValues(item, g, opts) {
+  if (g.values) return g.values;
+  if (g.by) {
+    const depKey = Object.keys(g.by)[0];
+    const depVal = opts[item.id][depKey];
+    return g.by[depKey][depVal] || [];
+  }
+  return [];
+}
+
+function formatSummary(state, el) {
+  const tags = [];
+  ITEMS.forEach(item => {
+    if (!state.selected[item.id]) return;
+    if (!item.groups) {
+      tags.push(item.label);
+    } else {
+      const details = item.groups.map(g => state.opts[item.id][g.key]).join(', ');
+      tags.push(`${item.label} (${details})`);
+    }
+  });
+  el.innerHTML = tags.length
+    ? tags.map(t => `<span class="tag">${t}</span>`).join('')
+    : '<span class="tag-empty">Пока ничего не выбрано</span>';
+}
+
+function renderGroupsHTML(item, state, ns) {
+  return item.groups.map(g => {
+    const vals = getGroupValues(item, g, state.opts);
+    if (!vals.includes(state.opts[item.id][g.key])) {
+      state.opts[item.id][g.key] = vals[vals.length - 1];
+    }
+    const chips = vals.map(v => {
+      const active = state.opts[item.id][g.key] === v ? 'active' : '';
+      return `<button type="button" class="chip ${active}" data-ns="${ns}" data-item="${item.id}" data-key="${g.key}" data-val="${v}">${v}</button>`;
+    }).join('');
+    return `<div class="opt-group"><span class="opt-group__label">${g.title}</span><div class="chips">${chips}</div></div>`;
+  }).join('');
+}
+
+function renderV1() {
+  const grid = document.getElementById('v1-grid');
+  grid.innerHTML = ITEMS.map(item => {
+    const sel = !!stateV1.selected[item.id];
+    const img = (item.id === 'microwave' && stateV1.opts.microwave.mount === 'Встраиваемая')
+      ? 'assets/img/svch_builtin.jpg'
+      : item.img;
+    return `
+      <div class="card ${sel ? 'selected' : ''}">
+        <div class="card__top" data-toggle="v1" data-id="${item.id}">
+          <div class="card__img"><img src="${img}" alt="${item.label}"></div>
+          <span class="card__check">${CHECK_SVG}</span>
+        </div>
+        <div class="card__label card__top" data-toggle="v1" data-id="${item.id}">
+          ${item.label}
+          ${item.hint ? `<span class="card__hint">+ ${item.hint}</span>` : ''}
+        </div>
+        ${item.groups ? `<div class="card__options">${renderGroupsHTML(item, stateV1, 'v1')}</div>` : ''}
+      </div>
+    `;
+  }).join('');
+  formatSummary(stateV1, document.getElementById('v1-summary'));
+}
+
+function renderV2() {
+  const grid = document.getElementById('v2-grid');
+  grid.innerHTML = ITEMS.map(item => {
+    const sel = !!stateV2.selected[item.id];
+    return `
+      <div class="card ${sel ? 'selected' : ''}">
+        <div class="card__top" data-toggle="v2" data-id="${item.id}">
+          <div class="card__img"><img src="${item.img}" alt="${item.label}"></div>
+          <span class="card__check">${CHECK_SVG}</span>
+        </div>
+        <div class="card__label card__top" data-toggle="v2" data-id="${item.id}">
+          ${item.label}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const cfg = document.getElementById('v2-config');
+  const needCfg = ITEMS.filter(i => i.groups && stateV2.selected[i.id]);
+  if (!needCfg.length) {
+    cfg.innerHTML = `<div class="empty-note">Среди выбранного нет техники с дополнительными параметрами — можно сразу переходить дальше!</div>`;
+  } else {
+    cfg.innerHTML = needCfg.map(item => {
+      const img = (item.id === 'microwave' && stateV2.opts.microwave.mount === 'Встраиваемая')
+        ? 'assets/img/svch_builtin.jpg'
+        : item.img;
+      return `
+        <div class="config-row">
+          <img class="config-row__thumb" src="${img}" alt="${item.label}">
+          <div class="config-row__body">
+            <p class="config-row__title">${item.label}</p>
+            <div class="config-row__groups">${renderGroupsHTML(item, stateV2, 'v2')}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+  formatSummary(stateV2, document.getElementById('v2-summary'));
+}
+
+document.addEventListener('click', (e) => {
+  const tab = e.target.closest('.tab-btn');
+  if (tab) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+    return;
+  }
+
+  const toggle = e.target.closest('[data-toggle]');
+  if (toggle) {
+    const ns = toggle.dataset.toggle;
+    const id = toggle.dataset.id;
+    const st = ns === 'v1' ? stateV1 : stateV2;
+    st.selected[id] = !st.selected[id];
+    ns === 'v1' ? renderV1() : renderV2();
+    return;
+  }
+
+  const chip = e.target.closest('.chip');
+  if (chip) {
+    const ns = chip.dataset.ns;
+    const st = ns === 'v1' ? stateV1 : stateV2;
+    st.opts[chip.dataset.item][chip.dataset.key] = chip.dataset.val;
+    ns === 'v1' ? renderV1() : renderV2();
+    return;
+  }
+});
+
+document.getElementById('v2-to-step2').addEventListener('click', () => {
+  document.getElementById('v2-step-1').style.display = 'none';
+  document.getElementById('v2-step-2').style.display = 'block';
+  document.getElementById('v2-pill-1').classList.remove('active');
+  document.getElementById('v2-pill-2').classList.add('active');
+  renderV2();
+});
+
+document.getElementById('v2-back-step1').addEventListener('click', () => {
+  document.getElementById('v2-step-2').style.display = 'none';
+  document.getElementById('v2-step-1').style.display = 'block';
+  document.getElementById('v2-pill-2').classList.remove('active');
+  document.getElementById('v2-pill-1').classList.add('active');
+});
+
+renderV1();
+renderV2();
+</script>
+</body>
+</html>
