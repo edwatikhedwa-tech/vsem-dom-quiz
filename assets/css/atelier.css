@@ -797,6 +797,18 @@ html, body {
     }
 }
 
+/* ---------- Kill all legacy exit-intent / lt-kuhni popups ---------- */
+.popup,
+.popup.active,
+.popup__blur,
+[popupID],
+.download-popup {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
 /* ---------- Mobile Polish ---------- */
 @media only screen and (max-width: 768px) {
     .first.md-first-style-2.md-dark-bg {
