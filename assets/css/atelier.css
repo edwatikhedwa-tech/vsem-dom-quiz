@@ -343,14 +343,25 @@ html, body {
     max-width: 760px !important;
 }
 
-/* ---------- Smooth Step Transition ---------- */
-.quiz-question.active {
-    animation: atFadeUp 0.5s var(--at-ease) both;
+/* ---------- Smooth Step Transition (opacity only — ZERO vertical jump!) ---------- */
+.quiz-questions-container {
+    min-height: 760px !important;
+    overflow-anchor: none !important;
 }
 
-@keyframes atFadeUp {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+.quiz-question.active {
+    animation: atFadeIn 0.35s var(--at-ease) both;
+}
+
+@keyframes atFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media only screen and (max-width: 768px) {
+    .quiz-questions-container {
+        min-height: 520px !important;
+    }
 }
 
 /* ---------- Sharp Gallery Photo Cards (Q1–Q7) ---------- */
@@ -680,11 +691,7 @@ html, body {
 }
 
 .at-spec {
-    width: 100%;
-    max-width: 780px;
-    margin: 6px auto 0;
-    border-top: 1px solid var(--at-obsidian);
-    text-align: left;
+    display: none !important;
 }
 
 .at-spec__head {
