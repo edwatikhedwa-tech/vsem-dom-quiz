@@ -1263,7 +1263,7 @@ footer {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/premium.css">
+<link rel="stylesheet" href="assets/css/atelier.css">
 </head>
 <style>
 		.first{
@@ -1345,10 +1345,10 @@ footer {
         
         <section class="calc-price" style="background: ">
   <div class="wrapper">
-      <h2 class="calc-price__title md-main-title" onScrollDisplay_JS>Ответьте всего на 8 вопросов</h2>
+      <h2 class="calc-price__title md-main-title" onScrollDisplay_JS>Ответьте всего на 9 вопросов</h2>
       <div class="calc-price__text">и получите расчет кухни Вашей мечты</div>
       
-      <div class="calc-price__container" data-questions-count="9">
+      <div class="calc-price__container" data-questions-count="10">
 	   <form action="#" method="POST" class="calc-price__quiz full" id="quiz" formValidate_JS data-thanks="">
     <input type="hidden" name="action" value="quiz">
       <div class="quiz-progress">
@@ -2135,8 +2135,34 @@ footer {
     </div>
 </div>
 
-<input type="hidden" name="total" value="8">
+<input type="hidden" name="total" value="9">
 <div class="quiz-question " data-question-id="9" data-question-step="9">
+    <div class="question-title">
+        <span>Вопрос 9</span>
+        <p>Укажите имя и фамилию</p>
+    </div>
+    <input type="hidden" name="title_9" value="Укажите имя и фамилию">
+    <div class="at-name-form">
+        <label class="at-field">
+            <span class="at-field__label">Имя</span>
+            <input type="text" id="vd-first-name" name="first_name" class="at-field__input" placeholder="Например, Анна" autocomplete="given-name">
+        </label>
+        <label class="at-field">
+            <span class="at-field__label">Фамилия</span>
+            <input type="text" id="vd-last-name" name="last_name" class="at-field__input" placeholder="Например, Иванова" autocomplete="family-name">
+        </label>
+    </div>
+    <div class="question-control">
+        <div class="btn-wrap">
+            <div class="question-control__btn prev-btn" data-target-question="8"><span>Назад</span></div>
+        </div>
+        <div class="btn-wrap active">
+            <div class="question-control__btn next-btn md-main-color-btn disabled" id="q9-next-btn" data-target-question="10"><span>Далее</span></div>
+            <div class="btn-wrap__hint">Введите имя и фамилию, чтобы продолжить</div>
+        </div>
+    </div>
+</div>
+<div class="quiz-question " data-question-id="10" data-question-step="10">
     <div class="vsem-dom-thanks">
         <div class="vsem-dom-thanks__img-wrap">
             <img src="assets/img/thanks.jpg" alt="Спасибо за то, что выбрали нашу компанию" class="vsem-dom-thanks__img">
@@ -3094,6 +3120,7 @@ footer {
   render();
 })();
 </script>
+<script src="assets/js/atelier.js"></script>
 </body>
 
 </html>                             
