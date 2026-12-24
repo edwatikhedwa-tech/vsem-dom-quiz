@@ -1057,6 +1057,45 @@ body.at-quiz-open .at-quiz-topbar {
     font-size: clamp(24px, 2.6vw, 36px) !important;
 }
 
+/* ---------- Zero Scrollbar in Quiz Mode on Desktop/Laptop ---------- */
+@media only screen and (min-width: 769px) and (min-height: 560px) {
+    html:has(body.at-quiz-open),
+    body.at-quiz-open {
+        overflow: hidden !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+    }
+    body.at-quiz-open .calc-price {
+        padding: 14px 28px 14px !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        overflow: hidden !important;
+    }
+    body.at-quiz-open .at-quiz-topbar {
+        margin: 0 auto 14px !important;
+        padding-bottom: 10px !important;
+    }
+    .quiz-progress {
+        margin: 0 0 18px !important;
+    }
+    .question-title {
+        margin-bottom: 14px !important;
+    }
+    .calc-price__quiz .answers-item__img {
+        height: clamp(96px, 18.5vh, 172px) !important;
+    }
+    .vd-card__img {
+        height: clamp(66px, 11.5vh, 112px) !important;
+    }
+    .calc-price__quiz .question-control {
+        margin-top: 12px !important;
+        padding-top: 12px !important;
+    }
+    .vsem-dom-thanks__img {
+        max-height: 52vh !important;
+    }
+}
+
 /* ---------- Kill all legacy exit-intent / lt-kuhni popups ---------- */
 .popup,
 .popup.active,
