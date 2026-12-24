@@ -897,6 +897,166 @@ body.at-quiz-open .at-quiz-topbar {
     color: var(--at-ink);
 }
 
+/* ---------- Fit Entire Quiz Screen Without Scrolling (Desktop/Laptop) ---------- */
+body.at-quiz-open .calc-price {
+    display: block !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    padding: 18px 28px 20px !important;
+}
+
+body.at-quiz-open .at-quiz-topbar {
+    margin: 0 auto 22px !important;
+    padding-bottom: 12px !important;
+}
+
+.quiz-progress {
+    margin: 0 0 22px !important;
+}
+
+.quiz-progress .progress-text {
+    top: -22px !important;
+    font-size: 10px !important;
+}
+
+.question-title {
+    gap: 6px !important;
+    margin-bottom: 20px !important;
+}
+
+.question-title p {
+    font-size: clamp(24px, 2.5vw, 34px) !important;
+    line-height: 1.12 !important;
+}
+
+.quiz-questions-container {
+    min-height: 0 !important;
+    overflow-anchor: none !important;
+}
+
+.calc-price__quiz .answers-container .container-flex {
+    gap: 16px 18px !important;
+}
+
+.quiz-question[data-question-id="2"] .answers-container .container-flex,
+.quiz-question[data-question-id="4"] .answers-container .container-flex,
+.quiz-question[data-question-id="5"] .answers-container .container-flex,
+.quiz-question[data-question-id="6"] .answers-container .container-flex,
+.quiz-question[data-question-id="7"] .answers-container .container-flex {
+    max-width: 640px !important;
+}
+
+.calc-price__quiz .answers-item {
+    padding: 0 0 10px !important;
+}
+
+.calc-price__quiz .answers-item__img {
+    height: clamp(118px, 20vh, 178px) !important;
+    aspect-ratio: auto !important;
+}
+
+.calc-price__quiz .answers-item__text {
+    font-size: 13px !important;
+    padding: 10px 12px 0 !important;
+    line-height: 1.28 !important;
+}
+
+/* Q8: 2 compact rows (5 columns on desktop) so ALL 9 cards + chips fit 1280x720 with ZERO scroll! */
+.quiz-question[data-question-id="8"] .question-title p {
+    font-size: clamp(22px, 2.1vw, 30px) !important;
+    max-width: 960px !important;
+}
+
+.quiz-question[data-question-id="8"] .calc-price__quiz,
+.calc-price__quiz {
+    max-width: 1180px !important;
+}
+
+.vsem-dom-v1-grid {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 14px 12px !important;
+    align-items: start !important;
+}
+
+@media only screen and (max-width: 1024px) {
+    .vsem-dom-v1-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+}
+
+@media only screen and (max-width: 640px) {
+    .vsem-dom-v1-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+    }
+}
+
+.vd-card__img {
+    height: clamp(86px, 14vh, 118px) !important;
+    aspect-ratio: auto !important;
+}
+
+.vd-card__label {
+    font-size: 11.5px !important;
+    padding: 8px 8px 8px !important;
+    line-height: 1.25 !important;
+}
+
+.vd-card__hint {
+    font-size: 10px !important;
+    margin-top: 2px !important;
+}
+
+.vd-card__options {
+    padding: 7px 8px 8px !important;
+    gap: 5px !important;
+}
+
+.vd-opt-group {
+    gap: 3px !important;
+}
+
+.vd-chip {
+    font-size: 10px !important;
+    padding: 3px 7px !important;
+}
+
+/* Controls compact & pinned right below cards */
+.calc-price__quiz .question-control {
+    margin-top: 18px !important;
+    padding-top: 14px !important;
+}
+
+.question-control__btn.prev-btn,
+.question-control__btn.prev-btn:hover {
+    padding: 12px 26px !important;
+}
+
+.question-control__btn.next-btn,
+.question-control__btn.next-btn:hover {
+    padding: 12px 32px !important;
+}
+
+/* Final thank-you screen fits comfortably */
+.vsem-dom-thanks {
+    padding: 4px 0 8px !important;
+    gap: 20px !important;
+}
+
+.vsem-dom-thanks__img-wrap {
+    max-width: min(680px, 56vw) !important;
+}
+
+.vsem-dom-thanks__img {
+    max-height: 54vh !important;
+    object-fit: cover !important;
+}
+
+.vsem-dom-thanks__title {
+    font-size: clamp(24px, 2.6vw, 36px) !important;
+}
+
 /* ---------- Kill all legacy exit-intent / lt-kuhni popups ---------- */
 .popup,
 .popup.active,
