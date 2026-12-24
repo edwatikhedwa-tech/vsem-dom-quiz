@@ -195,7 +195,8 @@ html, body {
 .first__btn:hover,
 .first__content .md-main-color-btn:hover {
     background: var(--vd-olive-hover) !important;
-    transform: translateY(-2px) !important;
+    transform: none !important;
+    padding: 20px 46px !important;
     box-shadow: 0 22px 48px rgba(0, 0, 0, 0.38) !important;
 }
 
@@ -373,7 +374,7 @@ html, body {
 }
 
 .calc-price__quiz .answers-item:hover {
-    transform: translateY(-3px) !important;
+    transform: none !important;
     border-color: var(--vd-brass) !important;
     box-shadow: 0 12px 28px rgba(30, 28, 25, 0.08) !important;
     background: #FFFFFF !important;
@@ -586,7 +587,8 @@ html, body {
 
 .question-control__btn.next-btn:hover:not(.disabled) {
     background: var(--vd-olive-hover) !important;
-    transform: translateY(-1px) !important;
+    transform: none !important;
+    padding: 14px 34px !important;
     box-shadow: 0 14px 30px rgba(45, 67, 54, 0.28) !important;
 }
 

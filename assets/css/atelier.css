@@ -721,6 +721,82 @@ html, body {
     box-shadow: none !important;
 }
 
+/* ---------- Anti-jump hover lock (kills main.css padding jump on hover) ---------- */
+.md-main-color-btn,
+.md-main-color-btn:hover,
+.first__btn,
+.first__btn:hover,
+.question-control__btn.next-btn,
+.question-control__btn.next-btn:hover,
+.question-control__btn.prev-btn,
+.question-control__btn.prev-btn:hover {
+    transform: none !important;
+}
+.question-control__btn.next-btn,
+.question-control__btn.next-btn:hover {
+    padding: 15px 42px !important;
+}
+.question-control__btn.prev-btn,
+.question-control__btn.prev-btn:hover {
+    padding: 15px 34px !important;
+}
+.first__btn,
+.first__btn:hover,
+.first__content .md-main-color-btn,
+.first__content .md-main-color-btn:hover {
+    padding: 20px 52px !important;
+}
+
+/* ---------- Step 09: Name & Surname ---------- */
+.at-name-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 680px;
+    margin: 0 auto;
+    width: 100%;
+}
+.at-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+.at-field__label {
+    font-family: var(--at-sans);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--at-muted);
+}
+.at-field__input {
+    width: 100%;
+    height: 56px;
+    padding: 0 18px;
+    background: var(--at-surface);
+    border: 1px solid var(--at-hairline);
+    border-radius: 0;
+    font-family: var(--at-sans);
+    font-size: 16px;
+    color: var(--at-ink);
+    outline: none;
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+.at-field__input:focus {
+    border-color: var(--at-obsidian);
+    background: #FFFFFF;
+}
+.at-field__input::placeholder {
+    color: #9A9386;
+}
+@media only screen and (max-width: 640px) {
+    .at-name-form {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
 /* ---------- Mobile Polish ---------- */
 @media only screen and (max-width: 768px) {
     .first.md-first-style-2.md-dark-bg {
